@@ -14,7 +14,7 @@ const writings = [
 ];
 
 const s = {
-  wrap: { minHeight: "100vh", padding: "0 52px 64px" },
+  wrap: {},
   back: {
     display: "inline-block",
     fontFamily: "var(--f-mono)",
@@ -23,7 +23,7 @@ const s = {
     textTransform: "uppercase",
     color: "var(--muted)",
     textDecoration: "none",
-    padding: "28px 0",
+    padding: "0 0 32px",
     transition: "color 0.15s",
   },
   emptyWrap: { maxWidth: 440, paddingTop: 8 },
@@ -58,10 +58,10 @@ const s = {
   },
   btn: {
     padding: "10px 18px",
-    border: "1px solid rgba(255,255,255,0.15)",
+    border: "1px solid var(--ink)",
     borderRadius: 7,
-    background: "rgba(255,255,255,0.07)",
-    color: "var(--ink)",
+    background: "var(--ink)",
+    color: "var(--bg)",
     fontFamily: "var(--f-mono)",
     fontSize: 10,
     letterSpacing: "0.14em",
@@ -95,14 +95,15 @@ const s = {
   },
   overlayBg: {
     position: "absolute", inset: 0,
-    background: "rgba(10,12,18,0.85)", backdropFilter: "blur(6px)",
+    background: "rgba(255,255,255,0.85)", backdropFilter: "blur(6px)",
   },
   modal: {
     position: "relative",
     width: "100%", maxWidth: 680, maxHeight: "90vh",
-    background: "var(--surface)",
+    background: "var(--bg)",
     border: "1px solid var(--rule)",
     borderRadius: 12,
+    boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
     padding: "48px 52px",
     overflowY: "auto",
   },
@@ -154,7 +155,7 @@ const Writing = () => {
 
       {writings.length === 0 ? (
         <div style={s.emptyWrap}>
-          <p style={s.emptyText}>If you have nothing good to say, don't say anything at all.</p>
+          <p style={s.emptyText}>If ya have nothing good to say, don't say anything at all.</p>
           <form
             action="https://buttondown.com/api/emails/embed-subscribe/sean-finnegan"
             method="post"
@@ -162,7 +163,7 @@ const Writing = () => {
             style={s.form}
           >
             <label htmlFor="bd-email" style={s.formLabel}>
-              Get notified when I post something
+              Get notified when I write something
             </label>
             <div style={s.formRow}>
               <input

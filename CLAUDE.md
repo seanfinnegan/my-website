@@ -14,8 +14,7 @@ npm test         # Run tests
 ## Stack
 
 - **React 18** (CRA) with React Router v7
-- **Tailwind CSS v3** for styling
-- **Recharts** for the career timeline chart
+- Plain CSS in `src/styles/App.css` (Tailwind is installed but barely used)
 - **Lucide React** for icons
 - **gh-pages** for deployment
 
@@ -23,16 +22,12 @@ npm test         # Run tests
 
 ```
 src/
-  App.jsx                  # Root: Router, Home page, LiquidBackground (defined inline here)
+  App.jsx                  # Root: Router + Home page (intro, short about, links)
   index.jsx                # Entry point
-  components/
-    Career.jsx             # Interactive Recharts line chart of career milestones
-    LiquidBackground.jsx   # Standalone component (also defined inline in App.jsx — the inline version wins)
   pages/
     Writing.jsx            # Blog page: article list + Buttondown subscription form
-    Route52.jsx            # Route52 Engineering contact page (copy-email button)
   styles/
-    App.css                # Minimal base styles (dark background, white text)
+    App.css                # All site styles + CSS variables
     index.css              # Tailwind directives
 public/
   index.html               # HTML template (page title: "Seán Finnegan")
@@ -43,17 +38,17 @@ public/
 
 | Path | Component | Description |
 |------|-----------|-------------|
-| `/` | `Home` (in App.jsx) | Hero, about me, career chart, writing teaser |
+| `/` | `Home` (in App.jsx) | Name, one-line intro, short about, links |
 | `/writing` | `Writing` | Article list or empty state with subscription form |
-| `/route52` | `Route52` | Route52 Engineering contact card |
 
 ## Design System
 
-- **Background**: deep navy `#1a103d` with animated liquid blobs
-- **Accent**: orange `#ff6b35` / `#ff4d4d`
-- **Glassmorphism**: `bg-white/10 backdrop-blur-md border border-white/20 rounded-xl`
-- **Text**: white headings, `text-gray-300` body, `text-orange-400` labels/links
-- **Section labels**: `text-xs uppercase tracking-[0.2em] text-orange-400 font-bold`
+- Font: Inter (Google Fonts, 400/500/600)
+- Minimal, single centred column (max-width 620px), white background, near-black text
+- Colours and font live as CSS variables at the top of `App.css` (`--bg`, `--ink`, `--muted`, `--rule`, `--font`)
+- `--f-display`, `--f-body`, `--f-mono` are aliases of `--font`, used by `Writing.jsx` inline styles
+- Links: inherit text colour, grey underline that darkens on hover
+- Keep copy short; no section labels, boxes or decorative borders
 
 ## Adding a Blog Post
 
@@ -83,6 +78,4 @@ Live site is at the domain configured in `public/CNAME` (via the `build/` direct
 
 ## Notes
 
-- `LiquidBackground` is defined both in `App.jsx` (inline) and `src/components/LiquidBackground.jsx`. The inline definition in `App.jsx` shadows the import — the component file is effectively unused.
-- The career timeline data is hardcoded in `Career.jsx`; update the `data` array there to add milestones.
 - Buttondown newsletter form uses `sean-finnegan` as the list slug.
