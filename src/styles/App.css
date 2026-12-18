@@ -103,6 +103,42 @@ a:hover { text-decoration-color: var(--ink); }
   50%      { transform: translateY(-3px)  rotate(1.5deg); }
 }
 
+/* Whale easter egg: tail rises (0–1.3s), slaps toward the bow (~2s),
+   the ship rocks and sinks, then the tail slips back under. */
+.sea__tail {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translateY(50px);
+}
+.sea__drop { opacity: 0; }
+.sea__sinker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.sea--whale .sea__tail   { animation: whale-tail 5s ease-in-out forwards; }
+.sea--whale .sea__drop   { animation: whale-splash 0.8s ease-out 2s forwards; }
+.sea--whale .sea__sinker { animation: ship-sink 3.5s ease-in 2s forwards; }
+
+@keyframes whale-tail {
+  0%   { transform: translateY(50px) rotate(0); }
+  26%  { transform: translateY(0)    rotate(0); }
+  34%  { transform: translateY(0)    rotate(8deg); }
+  42%  { transform: translateY(0)    rotate(-40deg); }
+  60%  { transform: translateY(0)    rotate(-40deg); }
+  100% { transform: translateY(60px) rotate(-40deg); }
+}
+@keyframes whale-splash {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+}
+@keyframes ship-sink {
+  0%   { transform: translateY(0)    rotate(0); }
+  15%  { transform: translateY(2px)  rotate(-6deg); }
+  35%  { transform: translateY(6px)  rotate(8deg); }
+  100% { transform: translateY(95px) rotate(16deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sea--animated .sea__waves,
   .sea--animated .sea__ship { animation: none; }
