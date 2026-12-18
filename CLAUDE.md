@@ -1,13 +1,13 @@
 # Sean's Personal Website
 
-Personal portfolio site for Seán Finnegan, built with Create React App and deployed to GitHub Pages.
+Personal portfolio site for Seán Finnegan, built with Create React App and deployed on Vercel at https://seanfinnegan.xyz.
 
 ## Commands
 
 ```bash
 npm start        # Dev server (http://localhost:3000)
 npm run build    # Production build → /build
-npm run deploy   # Build + publish to GitHub Pages (runs predeploy automatically)
+npm run deploy   # Legacy: publishes to GitHub Pages, NOT the live site (see Deployment)
 npm test         # Run tests
 ```
 
@@ -16,7 +16,7 @@ npm test         # Run tests
 - **React 18** (CRA) with React Router v7
 - Plain CSS in `src/styles/App.css` (Tailwind is installed but barely used)
 - **Lucide React** for icons
-- **gh-pages** for deployment
+- **Vercel** for hosting (gh-pages package is a leftover)
 
 ## Project Structure
 
@@ -68,13 +68,14 @@ public/
 
 ## Deployment
 
-Deploys to GitHub Pages. The `gh-pages` branch is auto-managed by the `deploy` script — never edit it manually.
+The live site is on **Vercel** at https://seanfinnegan.xyz, connected to the GitHub repo:
 
-```bash
-npm run deploy
-```
+- Pushing to `main` triggers a **production** deploy.
+- Pushing any other branch (e.g. `develop`) creates a Vercel **preview** deploy.
 
-Live site is at the domain configured in `public/CNAME` (via the `build/` directory).
+So to ship: commit on `develop`, then merge/push to `main`. There is no deploy command to run.
+
+`npm run deploy` (gh-pages) is legacy: it publishes `build/` to the `gh-pages` branch / GitHub Pages, which is not the live site. Don't use it to deploy.
 
 ## Notes
 
