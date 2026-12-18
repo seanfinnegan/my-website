@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 // Hand-drawn ship on a wavy sea. Waves drift left (so the ship seems to sail
-// right) and the ship bobs gently. `animated={false}` renders a still drawing.
+// right) and the ship bobs gently.
 //
 // Easter egg: after two minutes on the page a whale's tail rises by the bow,
 // slaps down and sinks the ship. Add ?whale to the URL to see it after 3s.
@@ -12,19 +12,19 @@ const WAVE =
   "S 250 120, 290 112 S 330 102, 360 104 S 400 114, 430 110 S 470 96, 500 98 " +
   "S 540 112, 570 112 S 600 116, 620 110";
 
-const Sea = ({ animated = true }) => {
+const Sea = () => {
   const [whale, setWhale] = useState(false);
 
   useEffect(() => {
-    if (!animated || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const delay = window.location.search.includes("whale") ? 3000 : WHALE_DELAY;
     const timer = setTimeout(() => setWhale(true), delay);
     return () => clearTimeout(timer);
-  }, [animated]);
+  }, []);
 
   return (
   <svg
-    className={`sea${animated ? " sea--animated" : ""}${whale ? " sea--whale" : ""}`}
+    className={`sea${whale ? " sea--whale" : ""}`}
     viewBox="0 30 620 95"
     role="img"
     aria-label="A small sailing ship on the open sea"

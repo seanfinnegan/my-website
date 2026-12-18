@@ -1,14 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Writing from "./pages/Writing";
 import Sea from "./components/Sea";
 import "./styles/App.css";
 
-const Home = () => {
-  // TEMP: preview toggle between animated and static ship – remove once decided
-  const [animated, setAnimated] = useState(true);
-
-  return (
+const Home = () => (
   <>
     <header className="intro">
       <h1>Seán Finnegan</h1>
@@ -41,14 +37,9 @@ const Home = () => {
       <Link to="/writing">Writing →</Link>
     </nav>
 
-    <Sea animated={animated} />
-
-    <button className="sea-toggle" onClick={() => setAnimated((a) => !a)}>
-      Ship: {animated ? "animated" : "static"}
-    </button>
+    <Sea />
   </>
-  );
-};
+);
 
 const App = () => (
   <Router>

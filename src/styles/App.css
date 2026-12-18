@@ -85,10 +85,10 @@ a:hover { text-decoration-color: var(--ink); }
   overflow: hidden;
 }
 
-.sea--animated .sea__waves {
+.sea__waves {
   animation: sea-drift 48s linear infinite;
 }
-.sea--animated .sea__ship {
+.sea__ship {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: sea-bob 6s ease-in-out infinite;
@@ -140,24 +140,9 @@ a:hover { text-decoration-color: var(--ink); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sea--animated .sea__waves,
-  .sea--animated .sea__ship { animation: none; }
+  .sea__waves,
+  .sea__ship { animation: none; }
 }
-
-/* TEMP: preview toggle */
-.sea-toggle {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  font: 13px var(--font);
-  padding: 6px 12px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  cursor: pointer;
-}
-.sea-toggle:hover { color: var(--ink); }
 
 /* ── Footer ────────────────────────────────────── */
 .footer {
